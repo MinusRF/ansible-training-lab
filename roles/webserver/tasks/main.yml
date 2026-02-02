@@ -1,0 +1,70 @@
+---
+# Webserver role tasks
+
+- name: Install Nginx
+  apt:
+    name: nginx
+    state: present
+  when: ansible_distribution == "Ubuntu"
+
+- name: Remove default Nginx site
+  file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
+  notify: restart nginx
+
+- name: Remove all old site configs
+  shell: rm -f /etc/nginx/sites-enabled/*
+
+- name: Deploy Nginx configuration
+  template:
+    src: nginx.conf.j2
+    dest: /etc/nginx/sites-available/{{ app_name | replace(' ', '_') }}
+    mode: '0644'
+  notify: restart nginx
+
+- name: Enable Nginx site
+  file:
+    src: /etc/nginx/sites-available/{{ app_name | replace(' ', '_') }}
+    dest: /etc/nginx/sites-enabled/{{ app_name | replace(' ', '_') }}
+    state: link
+  notify: restart nginx
+
+- name: Create website directory
+  file:
+    path: /var/www/{{ app_name | replace(' ', '_') }}
+    state: directory
+    mode: '0755'
+    owner: www-data
+    group: www-data
+
+- name: Deploy index page
+  template:
+    src: index.html.j2
+    dest: /var/www/{{ app_name | replace(' ', '_') }}/index.html
+    mode: '0644'
+    owner: www-data
+    group: www-data
+
+- name: Deploy info page
+  template:
+    src: info.html.j2
+    dest: /var/www/{{ app_name | replace(' ', '_') }}/info.html
+    mode: '0644'
+    owner: www-data
+    group: www-data
+
+- name: Ensure Nginx is running
+  service:
+    name: nginx
+    state: started
+    enabled: yes
+
+- name: Display webserver info
+  debug:
+    msg: 
+      - "Webserver deployed successfully!"
+      - "Application: {{ app_name }}"
+      - "Environment: {{ env }}"
+      - "Port: {{ nginx_port }}"
+      - "Access at: http://{{ ansible_default_ipv4.address }}"

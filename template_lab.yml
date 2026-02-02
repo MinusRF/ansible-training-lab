@@ -1,0 +1,20 @@
+- name: Deploy Website Using Template
+  hosts: web
+  become: yes
+  
+  vars:
+    page_title: "Ansible Training Lab"
+    envi: "Development"
+    deployed_by: "Ansible Automation"
+  
+  tasks:
+    - name: Deploy HTML page from template
+      template:
+        src: index.html.j2
+        dest: /var/www/html/index.html
+        mode: '0644'
+    
+    - name: Restart Nginx
+      service:
+        name: nginx
+        state: restarted

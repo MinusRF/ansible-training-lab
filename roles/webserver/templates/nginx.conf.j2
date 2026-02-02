@@ -1,0 +1,50 @@
+# {{ ansible_managed }}
+# Nginx configuration for {{ app_name }}
+# Environment: {{ env }}
+
+server {
+    listen {{ nginx_port }};
+    server_name _;
+    
+    root /var/www/{{ app_name | replace(' ', '_') }};
+    index index.html;
+    
+    # Access and Error logs
+    access_log /var/log/nginx/{{ app_name | replace(' ', '_') }}_access.log;
+    error_log /var/log/nginx/{{ app_name | replace(' ', '_') }}_error.log;
+    
+{% if enable_gzip %}
+    # Enable gzip compression
+    gzip on;
+    gzip_types text/plain text/css application/json application/javascript;
+    gzip_min_length 1000;
+{% endif %}
+    
+    location / {
+        try_files $uri $uri/ =404;
+    }
+    
+    # Server info
+    location /info {
+        try_files /info.html =404;
+    }
+    
+{% if env == "development" %}
+    # Development-specific settings
+    add_header X-Environment "Development";
+    
+    # Enable server tokens for debugging
+    server_tokens on;
+{% else %}
+    # Production-specific settings
+    add_header X-Environment "Production";
+    
+    # Disable server tokens for security
+    server_tokens off;
+    
+    # Security headers
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-XSS-Protection "1; mode=block" always;
+{% endif %}
+}

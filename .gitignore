@@ -1,0 +1,20 @@
+# Ansible
+*.retry
+.ansible/
+*.log
+
+# Vault passwords (we'll add this later)
+.vault_pass
+*.vault_pass
+vault_password.txt
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/

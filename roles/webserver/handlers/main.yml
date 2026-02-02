@@ -1,0 +1,21 @@
+---
+# Webserver role handlers
+
+- name: restart nginx
+  service:
+    name: nginx
+    state: restarted
+
+- name: reload nginx
+  service:
+    name: nginx
+    state: reloaded
+
+- name: test nginx config
+  command: nginx -t
+  register: nginx_test
+  changed_when: false
+
+- name: show nginx test result
+  debug:
+    var: nginx_test.stdout_lines

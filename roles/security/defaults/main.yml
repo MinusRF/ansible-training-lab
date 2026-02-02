@@ -1,0 +1,5 @@
+---
+# Security role defaults
+enable_firewall: true
+ssh_port: 22
+disable_root_login: true

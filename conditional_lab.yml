@@ -1,0 +1,19 @@
+---
+- name: Deploy Conditional Config
+  hosts: test
+  become: yes
+  
+  tasks:
+    - name: Deploy app configuration
+      template:
+        src: app_config.conf.j2
+        dest: /etc/myapp.conf
+        mode: '0644'
+    
+    - name: Show the generated config
+      command: cat /etc/myapp.conf
+      register: config_output
+    
+    - name: Display config
+      debug:
+        var: config_output.stdout_lines

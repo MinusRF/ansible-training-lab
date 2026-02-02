@@ -1,0 +1,10 @@
+---
+# Webserver role defaults
+nginx_port: 80
+app_name: "Ansible Web Application"
+env: "development"
+server_admin: "admin@example.com"
+
+# Conditional features
+enable_ssl: false
+enable_gzip: true

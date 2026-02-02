@@ -1,0 +1,20 @@
+---
+- name: Deploy Production Environment
+  hosts: web
+  become: yes
+  
+  vars:
+    env: "production"
+    nginx_port: 80
+    app_name: "Production Application"
+    enable_firewall: true
+    disable_root_login: true
+    enable_gzip: true
+    enable_ssl: false
+    timezone: "UTC"
+    server_admin: "ops-team@company.com"
+  
+  roles:
+    - common
+    - security
+    - webserver

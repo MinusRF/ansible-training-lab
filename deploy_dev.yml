@@ -1,0 +1,18 @@
+---
+- name: Deploy Development Environment
+  hosts: web
+  become: yes
+  
+  vars:
+    env: "development"
+    nginx_port: 8080
+    app_name: "Dev Application"
+    enable_firewall: false
+    disable_root_login: false
+    enable_gzip: true
+    timezone: "Asia/Kolkata"
+    server_admin: "dev-team@company.com"
+  
+  roles:
+    - common
+    - webserver

@@ -1,0 +1,11 @@
+---
+# Common role default variables
+common_packages:
+  - vim
+  - git
+  - curl
+  - htop
+  - tree
+  - unzip
+
+timezone: "UTC"

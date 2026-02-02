@@ -1,0 +1,9 @@
+---
+- name: Complete Server Setup - All Roles
+  hosts: web
+  become: yes
+  
+  roles:
+    - common
+    - security
+    - webserver

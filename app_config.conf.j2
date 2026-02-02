@@ -1,0 +1,16 @@
+# Application Configuration
+app_name=MyApp
+server={{ ansible_hostname }}
+
+{% if envi == "production" %}
+debug_mode=false
+log_level=ERROR
+max_connections=1000
+{% else %}
+debug_mode=true
+log_level=DEBUG
+max_connections=10
+{% endif %}
+
+# Server Details
+ip_address={{ ansible_default_ipv4.address }}

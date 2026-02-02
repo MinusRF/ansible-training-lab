@@ -1,0 +1,20 @@
+---
+- name: Deploy Config
+  hosts: web
+  
+  tasks:
+    - name: Set a variable
+      set_fact:
+        my_var: "Hello"
+    
+    - name: Use the variable
+      debug:
+        msg: "{{ my_var }}"
+
+- name: Second Play
+  hosts: web
+  
+  tasks:
+    - name: Try to use the same variable
+      debug:
+        msg: "{{ my_var }}"

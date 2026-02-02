@@ -1,0 +1,57 @@
+---
+# Security hardening tasks
+
+- name: Install UFW firewall
+  apt:
+    name: ufw
+    state: present
+  when: 
+    - ansible_distribution == "Ubuntu"
+    - enable_firewall == true
+
+- name: Allow SSH through firewall
+  ufw:
+    rule: allow
+    port: "{{ ssh_port }}"
+    proto: tcp
+  when: enable_firewall == true
+
+- name: Allow HTTP through firewall
+  ufw:
+    rule: allow
+    port: '80'
+    proto: tcp
+  when: enable_firewall == true
+
+- name: Allow HTTPS through firewall
+  ufw:
+    rule: allow
+    port: '443'
+    proto: tcp
+  when: enable_firewall == true
+
+- name: Enable UFW
+  ufw:
+    state: enabled
+  when: enable_firewall == true
+
+- name: Disable root SSH login
+  lineinfile:
+    path: /etc/ssh/sshd_config
+    regexp: '^PermitRootLogin'
+    line: 'PermitRootLogin no'
+    backup: yes
+  notify: restart ssh
+  when: disable_root_login == true
+
+- name: Install fail2ban
+  apt:
+    name: fail2ban
+    state: present
+  when: ansible_distribution == "Ubuntu"
+
+- name: Ensure fail2ban is running
+  service:
+    name: fail2ban
+    state: started
+    enabled: yes

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Information - {{ app_name }}</title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #252526;
+            padding: 30px;
+            border-radius: 5px;
+        }
+        
+        h1 {
+            color: #4ec9b0;
+            border-bottom: 2px solid #4ec9b0;
+            padding-bottom: 10px;
+        }
+        
+        h2 {
+            color: #569cd6;
+            margin-top: 30px;
+        }
+        
+        .key {
+            color: #9cdcfe;
+            font-weight: bold;
+        }
+        
+        .value {
+            color: #ce9178;
+        }
+        
+        ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+        
+        li {
+            margin: 10px 0;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            color: #4ec9b0;
+            text-decoration: none;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Server Information</h1>
+        
+        <h2>🖥️ System Details</h2>
+        <ul>
+            <li><span class="key">Hostname:</span> <span class="value">{{ ansible_hostname }}</span></li>
+            <li><span class="key">FQDN:</span> <span class="value">{{ ansible_fqdn }}</span></li>
+            <li><span class="key">Operating System:</span> <span class="value">{{ ansible_distribution }} {{ ansible_distribution_version }}</span></li>
+            <li><span class="key">Kernel:</span> <span class="value">{{ ansible_kernel }}</span></li>
+            <li><span class="key">Architecture:</span> <span class="value">{{ ansible_architecture }}</span></li>
+        </ul>
+        
+        <h2>🌐 Network Information</h2>
+        <ul>
+            <li><span class="key">Primary IP:</span> <span class="value">{{ ansible_default_ipv4.address }}</span></li>
+            <li><span class="key">All IPs:</span> <span class="value">{{ ansible_all_ipv4_addresses | join(', ') }}</span></li>
+        </ul>
+        
+        <h2>💾 Hardware Resources</h2>
+        <ul>
+            <li><span class="key">Total Memory:</span> <span class="value">{{ ansible_memtotal_mb }} MB</span></li>
+            <li><span class="key">Free Memory:</span> <span class="value">{{ ansible_memfree_mb }} MB</span></li>
+            <li><span class="key">CPU Cores:</span> <span class="value">{{ ansible_processor_cores }}</span></li>
+            <li><span class="key">CPU Count:</span> <span class="value">{{ ansible_processor_count }}</span></li>
+        </ul>
+        
+        <h2>🚀 Application Settings</h2>
+        <ul>
+            <li><span class="key">App Name:</span> <span class="value">{{ app_name }}</span></li>
+            <li><span class="key">Environment:</span> <span class="value">{{ env }}</span></li>
+            <li><span class="key">Nginx Port:</span> <span class="value">{{ nginx_port }}</span></li>
+            <li><span class="key">Gzip Enabled:</span> <span class="value">{{ enable_gzip }}</span></li>
+            <li><span class="key">SSL Enabled:</span> <span class="value">{{ enable_ssl }}</span></li>
+        </ul>
+        
+        <h2>📦 Installed Packages</h2>
+        <ul>
+{% for package in common_packages %}
+            <li><span class="value">✓ {{ package }}</span></li>
+{% endfor %}
+        </ul>
+        
+        <a href="/" class="back-link">← Back to Home</a>
+    </div>
+</body>
+</html>

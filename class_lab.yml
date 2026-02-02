@@ -1,0 +1,12 @@
+---
+- name: Class Lab Setup
+  hosts: web
+  become: yes
+  vars:
+    software_name: vim    # <--- Variable Defined
+
+  tasks:
+    - name: Install Software
+      apt:
+        name: "{{ software_name }}"  # <--- Variable Used
+        state: absent
